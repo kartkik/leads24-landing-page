@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { PhoneMockup } from "./PhoneMockup";
 import { ArrowRight, Play } from "lucide-react";
+import { PLAY_STORE_URL } from "@/lib/constants";
 
 export const HeroSection = () => {
   return (
@@ -59,9 +60,11 @@ export const HeroSection = () => {
               transition={{ delay: 0.5 }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
-              <Button size="lg" variant="hero" className="group">
-                Get Started Free
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <Button size="lg" variant="hero" className="group" asChild>
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  Get Started Free
+                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
               </Button>
               <Button size="lg" variant="outline" className="group">
                 <Play className="mr-2 w-4 h-4" />
@@ -76,7 +79,7 @@ export const HeroSection = () => {
               transition={{ delay: 0.7 }}
               className="mt-12 flex items-center gap-8 justify-center lg:justify-start"
             >
-              <div className="text-center">
+              {/* <div className="text-center">
                 <p className="text-2xl font-bold text-foreground">10K+</p>
                 <p className="text-sm text-muted-foreground">Active Users</p>
               </div>
@@ -89,7 +92,7 @@ export const HeroSection = () => {
               <div className="text-center">
                 <p className="text-2xl font-bold text-foreground">98%</p>
                 <p className="text-sm text-muted-foreground">Satisfaction</p>
-              </div>
+              </div> */}
             </motion.div>
           </motion.div>
 

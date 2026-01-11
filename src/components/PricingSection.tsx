@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "./ui/button";
+import { PLAY_STORE_URL } from "@/lib/constants";
 
 const plans = [
   {
@@ -13,7 +14,7 @@ const plans = [
       "Call overlay notifications",
       "Priority tagging",
       "Custom notes",
-      "Basic analytics",
+      "Analytics dashboard",
     ],
     popular: false,
   },
@@ -23,11 +24,11 @@ const plans = [
     period: "/6 months",
     description: "Best value for growing teams",
     features: [
-      "Everything in Monthly",
-      "Advanced analytics",
-      "Team collaboration",
-      "Priority support",
-      "Export reports",
+      "Unlimited lead tracking",
+      "Call overlay notifications",
+      "Priority tagging",
+      "Custom notes",
+      "Analytics dashboard",
     ],
     popular: true,
     savings: "Save ₹95",
@@ -38,11 +39,11 @@ const plans = [
     period: "/year",
     description: "Maximum savings for power users",
     features: [
-      "Everything in 6 Months",
-      "Dedicated account manager",
-      "Custom integrations",
-      "API access",
-      "White-label options",
+      "Unlimited lead tracking",
+      "Call overlay notifications",
+      "Priority tagging",
+      "Custom notes",
+      "Analytics dashboard",
     ],
     popular: false,
     savings: "Save ₹188",
@@ -76,11 +77,10 @@ export const PricingSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className={`relative bg-card rounded-2xl p-8 shadow-lg border ${
-                plan.popular
-                  ? "border-primary shadow-primary/20 scale-105"
-                  : "border-border"
-              }`}
+              className={`relative bg-card rounded-2xl p-8 shadow-lg border ${plan.popular
+                ? "border-primary shadow-primary/20 scale-105"
+                : "border-border"
+                }`}
             >
               {plan.popular && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
@@ -126,14 +126,16 @@ export const PricingSection = () => {
               </ul>
 
               <Button
-                className={`w-full ${
-                  plan.popular
-                    ? ""
-                    : "bg-foreground/10 text-foreground hover:bg-foreground/20"
-                }`}
+                className={`w-full ${plan.popular
+                  ? ""
+                  : "bg-foreground/10 text-foreground hover:bg-foreground/20"
+                  }`}
                 variant={plan.popular ? "default" : "ghost"}
+                asChild
               >
-                Get Started
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  Get Started
+                </a>
               </Button>
             </motion.div>
           ))}

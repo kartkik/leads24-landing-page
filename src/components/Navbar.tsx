@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Flame, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { PLAY_STORE_URL } from "@/lib/constants";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,11 +39,10 @@ export const Navbar = () => {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Log In
-            </Button>
-            <Button variant="hero" size="sm">
-              Get Started
+            <Button variant="hero" size="sm" asChild>
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                Download App
+              </a>
             </Button>
           </div>
 
@@ -74,11 +74,10 @@ export const Navbar = () => {
                 Benefits
               </a>
               <div className="flex gap-2 pt-2">
-                <Button variant="ghost" size="sm" className="flex-1">
-                  Log In
-                </Button>
-                <Button variant="hero" size="sm" className="flex-1">
-                  Get Started
+                <Button variant="hero" size="sm" className="flex-1" asChild>
+                  <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                    Get Started
+                  </a>
                 </Button>
               </div>
             </div>

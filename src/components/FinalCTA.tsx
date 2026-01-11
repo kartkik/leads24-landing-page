@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Download, ArrowRight, Sparkles } from "lucide-react";
+import { PLAY_STORE_URL } from "@/lib/constants";
 
 export const FinalCTA = () => {
   const ref = useRef(null);
@@ -11,11 +12,11 @@ export const FinalCTA = () => {
     <section ref={ref} className="py-24 relative overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-primary opacity-90" />
-      
+
       {/* Animated orbs */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ 
+          animate={{
             x: [0, 100, 0],
             y: [0, -50, 0],
           }}
@@ -23,7 +24,7 @@ export const FinalCTA = () => {
           className="absolute top-20 left-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"
         />
         <motion.div
-          animate={{ 
+          animate={{
             x: [0, -100, 0],
             y: [0, 50, 0],
           }}
@@ -63,7 +64,7 @@ export const FinalCTA = () => {
           </h2>
 
           <p className="text-lg text-white/80 mb-10 max-w-xl mx-auto">
-            Join thousands of sales professionals who never miss a hot lead. 
+            Join thousands of sales professionals who never miss a hot lead.
             Download Leads24 and start closing more deals today.
           </p>
 
@@ -73,10 +74,12 @@ export const FinalCTA = () => {
             transition={{ delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button size="lg" variant="cta" className="group">
-              <Download className="mr-2 w-5 h-5" />
-              Download Leads24
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <Button size="lg" variant="cta" className="group" asChild>
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <Download className="mr-2 w-5 h-5" />
+                Download Leads24
+                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
           </motion.div>
 
@@ -94,13 +97,13 @@ export const FinalCTA = () => {
                 <p className="text-sm font-semibold text-white">App Store</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2">
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 hover:bg-white/20 transition-colors cursor-pointer">
               <div className="w-8 h-8 rounded bg-white/20" />
               <div className="text-left">
                 <p className="text-xs text-white/60">Get it on</p>
                 <p className="text-sm font-semibold text-white">Google Play</p>
               </div>
-            </div>
+            </a>
           </motion.div>
         </motion.div>
       </div>
