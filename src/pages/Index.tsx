@@ -4,6 +4,7 @@ import { HighlightFeature } from "@/components/HighlightFeature";
 import { HowItWorks } from "@/components/HowItWorks";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { UseCases } from "@/components/UseCases";
+import { PricingSection } from "@/components/PricingSection";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
@@ -23,6 +24,7 @@ const Index = () => {
           <BenefitsSection />
         </div>
         <UseCases />
+        <PricingSection />
         <FinalCTA />
       </main>
       <Footer />
